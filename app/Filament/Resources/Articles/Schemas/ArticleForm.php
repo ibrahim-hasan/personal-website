@@ -70,7 +70,9 @@ class ArticleForm
                     ->required()
                     ->json()
                     ->rule(static fn (): Closure => static function (string $attribute, mixed $value, Closure $fail): void {
-                        if (! app(ArticleBody::class)->isValidDocument($value)) {
+                        // Filament normalizes an unsupported document to an empty one, so an
+                        // empty body must be rejected here instead of being saved silently.
+                        if (! app(ArticleBody::class)->isValidDocument($value) || blank($value['content'] ?? null)) {
                             $fail(__('editorial_admin.validation.valid_rich_document'));
                         }
                     })

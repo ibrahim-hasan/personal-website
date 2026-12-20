@@ -24,14 +24,14 @@ class PassportEditorialOAuthTest extends TestCase
     {
         $this->configurePassportKeys();
         Client::factory()->asClientCredentials()->create([
-            'id' => 'codex-editorial-client',
+            'id' => '0195d3a8-7c4e-7b1a-9f2d-3e6a5c8b1d47',
             'secret' => 'codex-editorial-secret',
             'scopes' => ['articles:read'],
         ]);
 
         $response = $this->post('/oauth/token', [
             'grant_type' => 'client_credentials',
-            'client_id' => 'codex-editorial-client',
+            'client_id' => '0195d3a8-7c4e-7b1a-9f2d-3e6a5c8b1d47',
             'client_secret' => 'codex-editorial-secret',
             'scope' => 'articles:read articles:publish',
         ]);
