@@ -1,0 +1,43 @@
+name: Dependency security audit
+
+# Runs apart from the deploy workflow so a newly published advisory is
+# reported without blocking an unrelated production release.
+on:
+  schedule:
+    - cron: '0 5 * * 1'
+  workflow_dispatch:
+  push:
+    branches:
+      - production
+    paths:
+      - composer.lock
+      - package-lock.json
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    name: Audit locked dependencies
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          tools: composer:v2
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Audit PHP dependencies
+        run: composer audit --locked
+
+      - name: Audit JavaScript dependencies
+        if: always()
+        run: npm audit --package-lock-only --audit-level=high

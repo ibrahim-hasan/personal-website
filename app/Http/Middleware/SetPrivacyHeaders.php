@@ -25,6 +25,11 @@ class SetPrivacyHeaders
         $response = $next($request);
         $this->setSecurityHeaders($response);
 
+        if ($request->isSecure()) {
+            // Subdomains are left out on purpose: not every host under the domain is known to serve HTTPS.
+            $response->headers->set('Strict-Transport-Security', 'max-age=31536000');
+        }
+
         $routeName = (string) $request->route()?->getName();
         $isWebsiteMetricsRoute = $routeName === 'api.v1.metrics.website';
         $isSensitiveRoute = str_contains($routeName, 'reader.')

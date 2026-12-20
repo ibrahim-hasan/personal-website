@@ -31,6 +31,17 @@ class SecurityHeadersTest extends TestCase
             ->assertHeaderMissing('Report-To');
     }
 
+    public function test_hsts_is_sent_only_over_https_and_does_not_claim_subdomains(): void
+    {
+        $this->get('http://localhost/privacy')
+            ->assertOk()
+            ->assertHeaderMissing('Strict-Transport-Security');
+
+        $this->get('https://localhost/privacy')
+            ->assertOk()
+            ->assertHeader('Strict-Transport-Security', 'max-age=31536000');
+    }
+
     public function test_csp_is_opt_in_report_only_and_uses_only_explicit_sources(): void
     {
         config()->set('security.csp.report_only', true);
