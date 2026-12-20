@@ -782,9 +782,9 @@ class PublicInteractionAccessibilityTest extends TestCase
             $css,
         );
         $this->assertStringNotContainsString("url('/fonts/noto-sans/", $css);
-        $this->assertStringContainsString("url('../fonts/noto-sans/NotoSans-700.woff2')", $css);
-        $this->assertFileExists(resource_path('fonts/noto-sans/NotoSans-700.woff2'));
-        $this->assertFileExists(resource_path('fonts/noto-sans/NotoSans-800.woff2'));
+        $this->assertStringContainsString("url('../fonts/noto-sans/NotoSans-700-latin.woff2')", $css);
+        $this->assertFileExists(resource_path('fonts/noto-sans/NotoSans-700-latin.woff2'));
+        $this->assertFileExists(resource_path('fonts/noto-sans/NotoSans-800-latin.woff2'));
         $this->assertMatchesRegularExpression(
             '/\.footer-contact__email strong\s*\{[^}]*direction:\s*ltr;[^}]*justify-self:\s*start;[^}]*max-width:\s*100%;/s',
             $css,

@@ -7,31 +7,31 @@
     x-cloak
     x-show="visible"
     x-transition.opacity
-    class="cookie-consent pointer-events-none fixed inset-x-0 bottom-0 z-40 px-4 pb-[calc(1rem+env(safe-area-inset-bottom))] sm:px-6 sm:pb-[calc(1.5rem+env(safe-area-inset-bottom))]"
+    class="cookie-consent pointer-events-none fixed inset-x-0 bottom-0 z-40 px-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] sm:px-6 sm:pb-[calc(1.5rem+env(safe-area-inset-bottom))]"
     data-cookie-consent
     data-cookie-consent-auto-open="{{ $autoOpen ? 'true' : 'false' }}"
     :data-cookie-consent-status="savedConsent ?? 'unset'"
 >
     <section
         x-ref="surface"
-        class="cookie-consent__surface pointer-events-auto mx-auto w-full max-w-5xl border border-ink/15 bg-canvas-bright px-4 py-4 sm:px-5"
+        class="cookie-consent__surface pointer-events-auto mx-auto w-full max-w-5xl border border-ink/15 bg-canvas-bright px-3 py-3 sm:px-5 sm:py-4"
         role="region"
         :aria-labelledby="showSettings ? 'cookie-consent-settings-title' : 'cookie-consent-title'"
         :aria-describedby="showSettings ? 'cookie-consent-settings-description' : 'cookie-consent-description'"
     >
-        <div x-show="! showSettings" class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <div x-show="! showSettings" class="flex flex-col gap-3 sm:flex-row sm:gap-4 sm:items-center sm:justify-between">
             <div class="min-w-0 max-w-2xl">
                 <h2 id="cookie-consent-title" class="font-sans text-sm font-bold text-ink">{{ __('legal.cookies.title') }}</h2>
-                <p id="cookie-consent-description" class="mt-1 text-sm leading-6 text-ink-muted">
+                <p id="cookie-consent-description" class="mt-1 text-[0.8125rem] leading-5 text-ink-muted sm:text-sm sm:leading-6">
                     {{ __('legal.cookies.body') }}
                     <a href="{{ localized_route('cookies') }}" data-no-navigate class="ms-1 font-sans font-bold text-violet-700 underline decoration-violet-700/30 underline-offset-4 hover:decoration-violet-700">{{ __('legal.cookies.learn_more') }}</a>
                 </p>
             </div>
 
-            <div class="flex flex-wrap items-center gap-2 sm:justify-end">
+            <div class="flex flex-wrap items-center gap-x-2 gap-y-1 sm:justify-end">
                 <button type="button" class="button-primary min-h-11 px-4" @click="accept">{{ __('legal.cookies.accept') }}</button>
                 <button type="button" class="button-quiet min-h-11 px-4" @click="reject">{{ __('legal.cookies.reject') }}</button>
-                <button type="button" class="inline-flex min-h-11 items-center px-2 font-sans text-sm font-bold text-violet-700 underline decoration-violet-700/30 underline-offset-4 hover:decoration-violet-700" @click="openSettings">{{ __('legal.cookies.settings') }}</button>
+                <button type="button" class="inline-flex min-h-11 items-center px-1 sm:px-2 font-sans text-sm font-bold text-violet-700 underline decoration-violet-700/30 underline-offset-4 hover:decoration-violet-700" @click="openSettings">{{ __('legal.cookies.settings') }}</button>
             </div>
         </div>
 

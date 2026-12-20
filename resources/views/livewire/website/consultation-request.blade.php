@@ -83,6 +83,7 @@
                         type="text"
                         wire:model.blur.live="form.name"
                         autocomplete="name"
+                        aria-required="true"
                         @if (isset($fieldErrors['name'])) aria-describedby="consultation-name-error" aria-invalid="true" @endif
                     >
                     @if (isset($fieldErrors['name'])) <p id="consultation-name-error" class="form-error">{{ $fieldErrors['name'] }}</p> @endif
@@ -97,6 +98,7 @@
                         wire:model.blur.live="form.email"
                         autocomplete="email"
                         inputmode="email"
+                        aria-required="true"
                         @if (isset($fieldErrors['email'])) aria-describedby="consultation-email-error" aria-invalid="true" @endif
                     >
                     @if (isset($fieldErrors['email'])) <p id="consultation-email-error" class="form-error">{{ $fieldErrors['email'] }}</p> @endif
@@ -149,6 +151,7 @@
                     name="challenge"
                     rows="6"
                     wire:model.blur.live="form.challenge"
+                    aria-required="true"
                     aria-describedby="consultation-challenge-hint{{ isset($fieldErrors['challenge']) ? ' consultation-challenge-error' : '' }}"
                     @if (isset($fieldErrors['challenge'])) aria-invalid="true" @endif
                 ></textarea>
