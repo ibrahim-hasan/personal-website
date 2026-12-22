@@ -15,7 +15,7 @@
                     {{ $copy['intro'] }}
                 </p>
                 <a
-                    class="mt-6 inline-flex font-sans text-sm font-bold text-violet-200 underline decoration-violet-400 underline-offset-4 hover:text-canvas"
+                    class="mt-3 inline-flex min-h-11 items-center font-sans text-sm font-bold text-violet-200 underline decoration-violet-400 underline-offset-4 hover:text-canvas"
                     href="{{ $directConsultationUrl }}"
                     data-analytics-event="primary_cta_click"
                     data-analytics-ui-location="decision_room_direct"

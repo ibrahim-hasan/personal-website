@@ -27,6 +27,21 @@ return [
             'Product building and delivery leadership',
         ],
     ],
+    'errors' => [
+        'home' => 'Back to home',
+        '404' => [
+            'title' => 'Page not found',
+            'message' => 'The link you opened is incorrect or the page has moved.',
+        ],
+        '500' => [
+            'title' => 'Something went wrong',
+            'message' => 'This page could not be shown right now. Please try again shortly.',
+        ],
+        '503' => [
+            'title' => 'Down for maintenance',
+            'message' => 'A short update is in progress. Please come back in a few minutes.',
+        ],
+    ],
     'layout' => [
         'skip' => 'Skip to main content',
         'back_to_top' => 'Back to top',
