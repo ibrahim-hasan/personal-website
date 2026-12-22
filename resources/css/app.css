@@ -5098,7 +5098,7 @@ html[dir='rtl'] .about-intro__portrait {
 }
 
 .case-study__story > div {
-    padding-block: 1.25rem;
+    padding-block: 1.25rem 1.75rem;
     border-block-end: 1px solid color-mix(in oklab, var(--color-ink) 20%, transparent);
 }
 

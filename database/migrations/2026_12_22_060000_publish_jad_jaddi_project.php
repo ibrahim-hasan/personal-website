@@ -52,12 +52,12 @@ return new class extends Migration
                     'en' => 'An Arabic-first family tree platform where relatives write their tree together in a private space, keeping their elders’ stories and lineage for the generations to come. I founded it and lead its development.',
                 ],
                 'challenge' => [
-                    'ar' => 'تتوزع معرفة العائلة بين ذاكرة الكبار وأوراق متفرقة ورسائل المجموعات، ولا تراعي أكثر أدوات شجرة العائلة الأسماء العربية والنسب والتقويم الهجري وما تتوقعه العائلة من خصوصية.',
-                    'en' => 'Family knowledge is scattered across elders’ memories, loose papers, and group chats, while most family tree tools overlook Arabic names, lineage, the Hijri calendar, and the privacy families expect.',
+                    'ar' => 'تتوزع معرفة العائلة بين ذاكرة الكبار والأوراق ورسائل المجموعات، وأكثر أدوات الشجرة لا تراعي الأسماء العربية والنسب والتقويم الهجري وخصوصية العائلة.',
+                    'en' => 'Family knowledge is scattered across elders’ memories, papers, and group chats, and most tree tools overlook Arabic names, lineage, the Hijri calendar, and family privacy.',
                 ],
                 'response' => [
-                    'ar' => 'بُنيت جد جدي عربية من الأساس: شجرة خاصة يدعو إليها صاحبها أقاربه ليكتبوها ويصححوها معاً، مع شجرة للنسب، وصلة القرابة بين أي شخصين، وحكاية لكل اسم، والعزوة التي تقدّر مساهمة كل قريب، وصلاحيات واضحة لمن يرى ومن يعدّل.',
-                    'en' => 'Jad Jaddi was built Arabic-first: a private tree its owner opens to relatives so they can write and correct it together, with a lineage view, the kinship between any two people, a story for every name, Izwa recognition for every relative’s contribution, and clear permissions for who can view and who can edit.',
+                    'ar' => 'بُنيت جد جدي عربية من الأساس: شجرة خاصة يكتبها الأقارب معاً، مع النسب وصلة القرابة وحكاية لكل اسم، وصلاحيات واضحة لمن يرى ومن يعدّل.',
+                    'en' => 'Jad Jaddi was built Arabic-first: a private tree relatives write together, with lineage, kinship, a story for every name, and clear permissions for who views and who edits.',
                 ],
                 'outcome' => [
                     'ar' => 'مساحة واحدة تجتمع فيها العائلة حول تاريخها بالعربية والإنجليزية والتركية، والشجرة فيها مجانية للأبد.',
