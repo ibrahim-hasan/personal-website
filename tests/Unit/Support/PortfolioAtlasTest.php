@@ -190,6 +190,14 @@ class PortfolioAtlasTest extends TestCase
         );
     }
 
+    public function test_home_atlas_keeps_founded_products_out_of_the_role_chapters(): void
+    {
+        $this->assertSame(
+            ['code-moments', 'from-scratch', 'independent-strategic-practice'],
+            array_column(PortfolioAtlas::homeAtlasCompanies(), 'id'),
+        );
+    }
+
     public function test_company_actions_link_external_sites_or_the_consultation_route(): void
     {
         app()->setLocale('en');

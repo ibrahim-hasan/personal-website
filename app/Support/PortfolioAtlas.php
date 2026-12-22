@@ -86,6 +86,20 @@ final class PortfolioAtlas
     }
 
     /**
+     * The roles shown in the homepage atlas. Founded products such as Jad Jaddi
+     * appear in the work atlas and the About page instead.
+     *
+     * @return list<array{id: string, role: string, name: string, relationship: string, tagline: string, summary: string, logo_on_light: string, logo_on_dark: string, logo_alt: string, logo_on_light_width: int, logo_on_light_height: int, logo_on_dark_width: int, logo_on_dark_height: int, focus: list<string>, action: array{label: string, url: ?string, external: bool}}>
+     */
+    public static function homeAtlasCompanies(): array
+    {
+        return array_values(array_filter(
+            self::companies(),
+            fn (array $company): bool => $company['in_home_atlas'] ?? true,
+        ));
+    }
+
+    /**
      * @return list<array{id: string, step: string, title: string, summary: string}>
      */
     public static function experience(): array
@@ -184,6 +198,7 @@ final class PortfolioAtlas
             ],
             [
                 'id' => 'jad-jaddi',
+                'in_home_atlas' => false,
                 'role' => ['ar' => 'منتج', 'en' => 'Product'],
                 'name' => ['ar' => 'جد جدي', 'en' => 'Jad Jaddi'],
                 'relationship' => [
@@ -195,8 +210,8 @@ final class PortfolioAtlas
                     'en' => 'I build a family’s memory, not just its tree.',
                 ],
                 'summary' => [
-                    'ar' => 'جد جدي منصة عربية لشجرة العائلة، أسستها وأقود تصميمها وبناءها بنفسي. يكتب فيها الأقارب شجرة عائلتهم معاً في مساحة خاصة، ويحفظون حكايات الأجداد وأنسابهم، ليعرف من يأتي بعدهم من أين جاء.',
-                    'en' => 'Jad Jaddi is an Arabic-first family tree platform that I founded and personally design and build. Relatives write their family tree together in a private space and keep their elders’ stories and lineage, so those who come after them know where they come from.',
+                    'ar' => 'جد جدي منصة عربية لشجرة العائلة أسستها وأقودها. يكتب فيها الأقارب شجرة عائلتهم معاً في مساحة خاصة، ويحفظون حكايات الأجداد وأنسابهم، ليعرف من يأتي بعدهم من أين جاء.',
+                    'en' => 'Jad Jaddi is an Arabic-first family tree platform that I founded and lead. Relatives write their family tree together in a private space and keep their elders’ stories and lineage, so those who come after them know where they come from.',
                 ],
                 'logo_on_light' => 'images/brands/companies/jad-jaddi-on-light.svg',
                 'logo_on_dark' => 'images/brands/companies/jad-jaddi-on-dark.svg',

@@ -22,7 +22,7 @@ class HomeController extends Controller
 
         return view('website.home', [
             ...SiteContent::home(),
-            'companies' => PortfolioAtlas::companies(),
+            'companies' => PortfolioAtlas::homeAtlasCompanies(),
             'experience' => PortfolioAtlas::experience(),
             'lenses' => PortfolioAtlas::lenses(),
             'projects' => PortfolioAtlas::homepageProjects(),

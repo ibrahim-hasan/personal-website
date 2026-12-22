@@ -79,8 +79,8 @@ class JadJaddiProjectReleaseTest extends TestCase
     public function test_release_media_files_match_their_recorded_hashes(): void
     {
         $this->assertSame(
-            '9be105d1d30c181755aa2177aa8f3aa2a9e0c6f78208525d4b2125a66537ee61',
-            hash_file('sha256', public_path('images/projects/atlas/jad-jaddi-family-tree.webp')),
+            '7fd8d494d3f059998b7da69ce242d957d806352d8161eef889e3a023acf3c6f3',
+            hash_file('sha256', public_path('images/projects/atlas/jad-jaddi-family-app.webp')),
         );
         $this->assertSame(
             'f8713a9006b0f98143947e59e64ddea901529a07443d05b7abed109fdaba3e1a',

@@ -350,18 +350,16 @@ class TypographyOverflowTest extends TestCase
             $css,
         );
         $this->assertMatchesRegularExpression(
-            '/@media \(min-width: 80rem\)\s*\{.*?\.atlas-chapter--featured\s*\{[^}]*min-height:\s*auto;/s',
+            '/@media \(min-width: 80rem\)\s*\{.*?\.atlas-chapter--featured\s*\{[^}]*display:\s*flex;[^}]*grid-column:\s*auto;/s',
             $css,
-        );
-        $this->assertDoesNotMatchRegularExpression(
-            '/\.atlas-chapter--featured\s*\{[^}]*grid-column:\s*auto;/s',
-            $css,
-            'The client practice card stays a full-width band below the three peer cards on wide screens.',
         );
         $this->assertMatchesRegularExpression(
-            '/@media \(min-width: 48rem\) and \(max-width: 79\.999rem\)\s*\{\s*\.atlas-chapter:not\(\.atlas-chapter--featured\):nth-child\(odd\):nth-last-child\(2\)\s*\{[^}]*grid-column:\s*1 \/ -1;/s',
+            '/@media \(min-width: 80rem\)\s*\{.*?\.atlas-chapter--featured \.atlas-chapter__content\s*\{[^}]*display:\s*flex;[^}]*gap:\s*0;/s',
             $css,
-            'A lone peer card on the two-column layout spans the full row instead of leaving an empty cell.',
+        );
+        $this->assertMatchesRegularExpression(
+            '/@media \(min-width: 80rem\)\s*\{.*?\.atlas-chapter--featured \.atlas-chapter__focus\s*\{[^}]*margin-top:\s*1\.5rem;/s',
+            $css,
         );
         $this->assertMatchesRegularExpression(
             '/\.atlas-chapter:not\(\.atlas-chapter--featured\)\s*\{[^}]*min-height:\s*clamp\(31rem, 42vw, 36rem\);/s',
