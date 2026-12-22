@@ -183,6 +183,40 @@ final class PortfolioAtlas
                 ],
             ],
             [
+                'id' => 'jad-jaddi',
+                'role' => ['ar' => 'منتج', 'en' => 'Product'],
+                'name' => ['ar' => 'جد جدي', 'en' => 'Jad Jaddi'],
+                'relationship' => [
+                    'ar' => 'المؤسس',
+                    'en' => 'Founder',
+                ],
+                'tagline' => [
+                    'ar' => 'أبني ذاكرة العائلة، لا شجرتها فقط.',
+                    'en' => 'I build a family’s memory, not just its tree.',
+                ],
+                'summary' => [
+                    'ar' => 'جد جدي منصة عربية لشجرة العائلة، أسستها وأقود تصميمها وبناءها بنفسي. يكتب فيها الأقارب شجرة عائلتهم معاً في مساحة خاصة، ويحفظون حكايات الأجداد وأنسابهم، ليعرف من يأتي بعدهم من أين جاء.',
+                    'en' => 'Jad Jaddi is an Arabic-first family tree platform that I founded and personally design and build. Relatives write their family tree together in a private space and keep their elders’ stories and lineage, so those who come after them know where they come from.',
+                ],
+                'logo_on_light' => 'images/brands/companies/jad-jaddi-on-light.svg',
+                'logo_on_dark' => 'images/brands/companies/jad-jaddi-on-dark.svg',
+                'logo_alt' => ['ar' => 'شعار جد جدي', 'en' => 'Jad Jaddi logo'],
+                'logo_on_light_width' => 84,
+                'logo_on_light_height' => 96,
+                'logo_on_dark_width' => 84,
+                'logo_on_dark_height' => 96,
+                'focus' => [
+                    ['ar' => 'شجرة خاصة تكتبها العائلة معاً', 'en' => 'A private tree the family writes together'],
+                    ['ar' => 'عربية أولاً، بثلاث لغات', 'en' => 'Arabic first, in three languages'],
+                    ['ar' => 'خصوصية العائلة في كل قرار', 'en' => 'Family privacy in every decision'],
+                ],
+                'action' => [
+                    'label' => ['ar' => 'تعرّف على جد جدي', 'en' => 'Discover Jad Jaddi'],
+                    'url' => 'https://jaddjaddi.com',
+                    'external' => true,
+                ],
+            ],
+            [
                 'id' => 'independent-strategic-practice',
                 'role' => ['ar' => 'استراتيجية', 'en' => 'Strategy'],
                 'name' => ['ar' => 'الخبرة التقنية مع العملاء', 'en' => 'Technical Expertise with Clients'],

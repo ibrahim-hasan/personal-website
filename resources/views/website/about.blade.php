@@ -81,7 +81,13 @@
                     <article data-reveal="row">
                         <p class="about-current-work__role">{{ $company['relationship'] }}</p>
                         <div>
-                            <h3>{{ __('site.about.current_work_items.'.$company['id'].'.title') }}</h3>
+                            <h3>
+                                @if ($company['action']['external'] && filled($company['action']['url']))
+                                    <a href="{{ $company['action']['url'] }}" target="_blank" rel="noopener noreferrer">{{ __('site.about.current_work_items.'.$company['id'].'.title') }}</a>
+                                @else
+                                    {{ __('site.about.current_work_items.'.$company['id'].'.title') }}
+                                @endif
+                            </h3>
                             <p>{{ __('site.about.current_work_items.'.$company['id'].'.body') }}</p>
                         </div>
                     </article>

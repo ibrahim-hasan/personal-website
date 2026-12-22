@@ -94,7 +94,7 @@ class PortfolioAtlasTest extends TestCase
         foreach (['ar', 'en'] as $locale) {
             app()->setLocale($locale);
 
-            $this->assertCount(3, PortfolioAtlas::companies());
+            $this->assertCount(4, PortfolioAtlas::companies());
             $this->assertCount(4, PortfolioAtlas::experience());
             $this->assertCount(8, PortfolioAtlas::projects());
             $this->assertCount(4, PortfolioAtlas::lenses());
@@ -178,13 +178,14 @@ class PortfolioAtlasTest extends TestCase
 
         $this->assertSame('Turning the goal into a product roadmap', $companies['code-moments']['focus'][0]);
         $this->assertSame('An operating model built to support growth', $companies['from-scratch']['focus'][0]);
+        $this->assertSame('A private tree the family writes together', $companies['jad-jaddi']['focus'][0]);
         $this->assertSame('Assessing the viability of AI use cases', $companies['independent-strategic-practice']['focus'][0]);
     }
 
     public function test_code_moments_precedes_from_scratch_in_the_company_chapters(): void
     {
         $this->assertSame(
-            ['code-moments', 'from-scratch', 'independent-strategic-practice'],
+            ['code-moments', 'from-scratch', 'jad-jaddi', 'independent-strategic-practice'],
             array_column(PortfolioAtlas::companies(), 'id'),
         );
     }
@@ -199,6 +200,8 @@ class PortfolioAtlasTest extends TestCase
         $this->assertTrue($companies['from-scratch']['action']['external']);
         $this->assertSame('https://codemoments.com', $companies['code-moments']['action']['url']);
         $this->assertTrue($companies['code-moments']['action']['external']);
+        $this->assertSame('https://jaddjaddi.com', $companies['jad-jaddi']['action']['url']);
+        $this->assertTrue($companies['jad-jaddi']['action']['external']);
         $this->assertNull($companies['independent-strategic-practice']['action']['url']);
         $this->assertFalse($companies['independent-strategic-practice']['action']['external']);
     }
@@ -248,6 +251,8 @@ class PortfolioAtlasTest extends TestCase
         $this->assertSame('CEO', $companies['code-moments']['relationship']);
         $this->assertSame('From Scratch', $companies['from-scratch']['name']);
         $this->assertSame('Co-founder & CEO', $companies['from-scratch']['relationship']);
+        $this->assertSame('Jad Jaddi', $companies['jad-jaddi']['name']);
+        $this->assertSame('Founder', $companies['jad-jaddi']['relationship']);
         $this->assertSame('Technical Expertise with Clients', $companies['independent-strategic-practice']['name']);
 
         app()->setLocale('ar');
@@ -256,7 +261,9 @@ class PortfolioAtlasTest extends TestCase
 
         $this->assertSame('الرئيس التنفيذي', $arabicCompanies['code-moments']['relationship']);
         $this->assertSame('الشريك المؤسس والرئيس التنفيذي', $arabicCompanies['from-scratch']['relationship']);
-        foreach (['code-moments', 'from-scratch'] as $companyId) {
+        $this->assertSame('جد جدي', $arabicCompanies['jad-jaddi']['name']);
+        $this->assertSame('المؤسس', $arabicCompanies['jad-jaddi']['relationship']);
+        foreach (['code-moments', 'from-scratch', 'jad-jaddi'] as $companyId) {
             foreach (['logo_on_light', 'logo_on_dark'] as $logoVariant) {
                 $logoPath = $companies[$companyId][$logoVariant];
 

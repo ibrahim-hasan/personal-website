@@ -9,12 +9,12 @@ return [
     ],
     'meta' => [
         'default_title' => 'Ibrahim Hasan | Technology Executive in Saudi Arabia',
-        'default_description' => 'Ibrahim Hasan is a technology executive based in Saudi Arabia, CEO of Code Moments and Co-founder & CEO of From Scratch, working across digital transformation, practical AI, data governance, systems, and automation.',
+        'default_description' => 'Ibrahim Hasan is a technology executive based in Saudi Arabia, CEO of Code Moments, Co-founder & CEO of From Scratch, and founder of Jad Jaddi, working across digital transformation, practical AI, data governance, systems, and automation.',
         'social_image_alt' => 'Ibrahim Hasan, a technology executive based in Saudi Arabia.',
     ],
     'entity' => [
         'job_title' => 'Technology Executive',
-        'description' => 'Ibrahim Hasan is a technology executive based in Saudi Arabia, CEO of Code Moments and Co-founder & CEO of From Scratch, working across digital transformation, practical AI, data governance, systems, and automation.',
+        'description' => 'Ibrahim Hasan is a technology executive based in Saudi Arabia, CEO of Code Moments, Co-founder & CEO of From Scratch, and founder of Jad Jaddi, working across digital transformation, practical AI, data governance, systems, and automation.',
         'location_label' => 'Based in Saudi Arabia',
         'home_country' => 'Saudi Arabia',
         'knows_about' => [
@@ -68,7 +68,7 @@ return [
     ],
     'home' => [
         'title' => 'Ibrahim Hasan | Technology Executive in Saudi Arabia',
-        'description' => 'Ibrahim Hasan is a technology executive based in Saudi Arabia, CEO of Code Moments and Co-founder & CEO of From Scratch, working across digital transformation, practical AI, data governance, systems, and automation.',
+        'description' => 'Ibrahim Hasan is a technology executive based in Saudi Arabia, CEO of Code Moments, Co-founder & CEO of From Scratch, and founder of Jad Jaddi, working across digital transformation, practical AI, data governance, systems, and automation.',
         'intro_eyebrow' => 'How I work',
         'intro_title' => 'Technology that serves the business, not the other way around.',
         'intro_body' => 'Strong digital systems do not start with code. They start with understanding the process, the data flow, the decision, the risk, and the real need of the business. That is where I begin — and why the work lasts.',
@@ -104,7 +104,7 @@ return [
         'writing_audio_title' => 'Listen to the full argument.',
         'atlas_eyebrow' => 'My roles today',
         'atlas_title' => 'I build. I lead. I solve problems with technology.',
-        'atlas_body' => 'My roles today span building companies, leading products, and working with clients on technical decisions—three concurrent tracks that start from the work itself, not the tool.',
+        'atlas_body' => 'My roles today span building companies, leading products, building my own product, and working with clients on technical decisions—concurrent tracks that start from the work itself, not the tool.',
         'hero_slide_speaking_alt' => 'Ibrahim Hasan speaking to a professional audience',
         'hero_slider_label' => 'Scenes from the work',
         'hero_slider_go_to' => 'Show scene :number',
@@ -242,7 +242,7 @@ return [
     ],
     'about' => [
         'title' => 'Ibrahim Hasan | CEO of Code Moments in Saudi Arabia',
-        'description' => 'Meet Ibrahim Hasan, a technology executive based in Saudi Arabia, CEO of Code Moments and Co-founder & CEO of From Scratch.',
+        'description' => 'Meet Ibrahim Hasan, a technology executive based in Saudi Arabia, CEO of Code Moments, Co-founder & CEO of From Scratch, and founder of Jad Jaddi.',
         'eyebrow' => 'About',
         'heading' => 'Ibrahim Hasan builds dependable digital systems.',
         'body' => 'My path began in engineering and grew through software development, product building, delivery leadership, and company founding. I draw on that connected experience to bring the business decision and the technical work together—and take responsibility for making it real.',
@@ -264,7 +264,7 @@ return [
         'expertise_body' => 'I connect the operating reality, the decision, and the data to the technical work—from setting priorities to building a system, automation, or AI solution that can be run with confidence.',
         'current_work_eyebrow' => 'Current work',
         'current_work_title' => 'Where I work today.',
-        'current_work_body' => 'Today, that experience takes three connected forms: building companies, leading products, and working directly with decision-makers and technical teams.',
+        'current_work_body' => 'Today, that experience takes four connected forms: building companies, leading products, building my own product, Jad Jaddi, and working directly with decision-makers and technical teams.',
         'current_work_items' => [
             'code-moments' => [
                 'title' => 'Code Moments',
@@ -273,6 +273,10 @@ return [
             'from-scratch' => [
                 'title' => 'From Scratch',
                 'body' => 'I lead From Scratch’s growth and the delivery of digital products, while building the team, operating model, and quality standards behind it.',
+            ],
+            'jad-jaddi' => [
+                'title' => 'Jad Jaddi',
+                'body' => 'I founded Jad Jaddi, an Arabic-first family tree platform where relatives write their tree together in a private space, and I personally lead its design and build.',
             ],
             'independent-strategic-practice' => [
                 'title' => 'Independent strategic practice',

@@ -93,9 +93,21 @@ class PublicPageMetadataTest extends TestCase
             'founder',
             $organizations['https://codemoments.com#organization'],
         );
+        $this->assertArrayHasKey('https://jaddjaddi.com/#organization', $organizations->all());
+        $this->assertSame([
+            '@type' => 'Organization',
+            '@id' => 'https://jaddjaddi.com/#organization',
+            'name' => 'جد جدي',
+            'url' => 'https://jaddjaddi.com/',
+            'alternateName' => ['Jad Jaddi'],
+            'founder' => ['@id' => $person['@id']],
+        ], $organizations['https://jaddjaddi.com/#organization']);
+        $this->assertStringContainsString('ومؤسس جد جدي', $person['description']);
+        $this->assertNotContains('https://jaddjaddi.com', $person['sameAs']);
         $this->assertSame([
             ['@id' => 'https://codemoments.com#organization'],
             ['@id' => 'https://fromscratch-solutions.com#organization'],
+            ['@id' => 'https://jaddjaddi.com/#organization'],
         ], $person['worksFor']);
 
         $englishSchema = $this->structuredData($this->get('/en/about')->assertOk()->getContent());
@@ -106,6 +118,10 @@ class PublicPageMetadataTest extends TestCase
         $this->assertSame($person['url'], $englishPerson['url']);
         $this->assertSame('Technology Executive', $englishPerson['jobTitle']);
         $this->assertStringContainsString('CEO of Code Moments', $englishPerson['description']);
+        $this->assertStringContainsString('founder of Jad Jaddi', $englishPerson['description']);
+        $englishJadJaddi = collect($englishSchema['@graph'])->firstWhere('@id', 'https://jaddjaddi.com/#organization');
+        $this->assertSame('Jad Jaddi', $englishJadJaddi['name']);
+        $this->assertSame(['جد جدي'], $englishJadJaddi['alternateName']);
         $this->assertSame([
             '@type' => 'Country',
             'name' => 'Saudi Arabia',

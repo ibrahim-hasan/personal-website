@@ -11,6 +11,25 @@ use Illuminate\Support\Str;
 final readonly class SeoMetadata
 {
     /**
+     * Organizations shown in the Person graph, keyed by company id.
+     *
+     * An explicit id and url keep the node identical to the one each organization
+     * publishes on its own site, so search engines can join the two graphs.
+     *
+     * @var array<string, array{founded_by_person: bool, id?: string, url?: string, names?: list<string>}>
+     */
+    private const array ORGANIZATION_IDENTITIES = [
+        'code-moments' => ['founded_by_person' => false],
+        'from-scratch' => ['founded_by_person' => true],
+        'jad-jaddi' => [
+            'founded_by_person' => true,
+            'id' => 'https://jaddjaddi.com/#organization',
+            'url' => 'https://jaddjaddi.com/',
+            'names' => ['جد جدي', 'Jad Jaddi'],
+        ],
+    ];
+
+    /**
      * @param  array<string, string>  $alternateUrls
      * @param  array<string, string>  $alternateLocales
      * @param  list<string>  $articleTags
@@ -387,10 +406,9 @@ final readonly class SeoMetadata
     private static function organizationNodes(string $personId): array
     {
         return collect(PortfolioAtlas::companies())
-            ->filter(fn (array $company): bool => in_array(
-                $company['id'] ?? null,
-                ['from-scratch', 'code-moments'],
-                true,
+            ->filter(fn (array $company): bool => array_key_exists(
+                (string) ($company['id'] ?? ''),
+                self::ORGANIZATION_IDENTITIES,
             ))
             ->map(function (array $company) use ($personId): ?array {
                 $organizationUrl = $company['action']['url'] ?? null;
@@ -399,14 +417,24 @@ final readonly class SeoMetadata
                     return null;
                 }
 
+                $identity = self::ORGANIZATION_IDENTITIES[(string) $company['id']];
                 $organizationNode = [
                     '@type' => 'Organization',
-                    '@id' => rtrim($organizationUrl, '/').'#organization',
+                    '@id' => $identity['id'] ?? rtrim($organizationUrl, '/').'#organization',
                     'name' => (string) $company['name'],
-                    'url' => rtrim($organizationUrl, '/'),
+                    'url' => $identity['url'] ?? rtrim($organizationUrl, '/'),
                 ];
 
-                if (($company['id'] ?? null) === 'from-scratch') {
+                $alternateNames = array_values(array_filter(
+                    $identity['names'] ?? [],
+                    fn (string $name): bool => $name !== $organizationNode['name'],
+                ));
+
+                if ($alternateNames !== []) {
+                    $organizationNode['alternateName'] = $alternateNames;
+                }
+
+                if ($identity['founded_by_person']) {
                     $organizationNode['founder'] = ['@id' => $personId];
                 }
 
