@@ -242,13 +242,30 @@ class TypographyOverflowTest extends TestCase
         return $valueCount;
     }
 
+    public function test_display_headings_share_one_size_scale(): void
+    {
+        $css = file_get_contents(dirname(__DIR__, 3).'/resources/css/app.css');
+
+        $this->assertNotFalse($css);
+        $this->assertMatchesRegularExpression('/:root\s*\{[^}]*--heading-scale:\s*0\.85;/s', $css);
+
+        foreach (['display-hero', 'display-page', 'display-section'] as $utility) {
+            $this->assertMatchesRegularExpression(
+                '/@utility '.$utility.'\s*\{[^}]*font-size:\s*calc\(clamp\([^;]+\) \* var\(--heading-scale\)\);/s',
+                $css,
+            );
+        }
+
+        $this->assertMatchesRegularExpression('/\.font-display\s*\{[^}]*--text-4xl:\s*calc\(2\.25rem \* var\(--heading-scale\)\);/s', $css);
+    }
+
     public function test_writing_sidebar_scales_display_type_to_its_column(): void
     {
         $css = file_get_contents(dirname(__DIR__, 3).'/resources/css/app.css');
 
         $this->assertNotFalse($css);
         $this->assertMatchesRegularExpression(
-            '/\.writing-section \.editorial-sidebar__intro \.display-section\s*\{[^}]*max-width:\s*100%;[^}]*font-size:\s*clamp\(2\.35rem, 3\.55vw, 3\.9rem\);/s',
+            '/\.writing-section \.editorial-sidebar__intro \.display-section\s*\{[^}]*max-width:\s*100%;[^}]*font-size:\s*calc\(clamp\(2\.35rem, 3\.55vw, 3\.9rem\) \* var\(--heading-scale\)\);/s',
             $css,
         );
     }

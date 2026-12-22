@@ -236,7 +236,7 @@ class PublicInteractionAccessibilityTest extends TestCase
         $this->assertMatchesRegularExpression('/\.about-current-work__list\s*\{[^}]*border-block-start:\s*1px solid/s', $css);
         $this->assertMatchesRegularExpression('/\.about-current-work__list > article\s*\{[^}]*padding-block:\s*clamp\(1\.75rem, 3vw, 2\.5rem\);/s', $css);
         $this->assertMatchesRegularExpression('/\.about-current-work__role\s*\{[^}]*font-weight:\s*700;[^}]*color:\s*var\(--color-violet-700\);/s', $css);
-        $this->assertMatchesRegularExpression('/\.publication-row__copy h3\s*\{[^}]*max-width:\s*48rem;[^}]*font-size:\s*clamp\(1\.65rem, 2\.8vw, 3rem\);[^}]*line-height:\s*1\.1;[^}]*text-wrap:\s*pretty;/s', $css);
+        $this->assertMatchesRegularExpression('/\.publication-row__copy h3\s*\{[^}]*max-width:\s*48rem;[^}]*font-size:\s*calc\(clamp\(1\.65rem, 2\.8vw, 3rem\) \* var\(--heading-scale\)\);[^}]*line-height:\s*1\.1;[^}]*text-wrap:\s*pretty;/s', $css);
         $this->assertMatchesRegularExpression("/html\\[dir='rtl'\\] \\.publication-row__copy h3\\s*\\{[^}]*line-height:\\s*1\\.18;[^}]*letter-spacing:\\s*0;/s", $css);
         $this->assertStringContainsString('class="publication-row__read-time"', $this->readProjectFile('resources/views/website/writing.blade.php'));
         $this->assertMatchesRegularExpression('/\.publication-row\s*\{[^}]*padding-inline:\s*var\(--publication-row-inline\);/s', $css);
@@ -269,7 +269,7 @@ class PublicInteractionAccessibilityTest extends TestCase
         $this->assertMatchesRegularExpression('/\.featured-essay\s*\{[^}]*min-width:\s*0;/s', $css);
         $this->assertMatchesRegularExpression('/\.featured-essay\s*\{[^}]*border-block-end:\s*1px solid/s', $css);
         $this->assertDoesNotMatchRegularExpression('/\.featured-essay\s*\{[^}]*border-block:\s*/s', $css);
-        $this->assertMatchesRegularExpression('/\.featured-essay__copy h2\s*\{[^}]*max-width:\s*none;[^}]*font-size:\s*clamp\(2rem, 3vw, 3\.2rem\);[^}]*line-height:\s*1\.1;[^}]*text-wrap:\s*pretty;/s', $css);
+        $this->assertMatchesRegularExpression('/\.featured-essay__copy h2\s*\{[^}]*max-width:\s*none;[^}]*font-size:\s*calc\(clamp\(2rem, 3vw, 3\.2rem\) \* var\(--heading-scale\)\);[^}]*line-height:\s*1\.1;[^}]*text-wrap:\s*pretty;/s', $css);
         $this->assertMatchesRegularExpression("/html\\[dir='rtl'\\] \\.featured-essay__copy h2\\s*\\{[^}]*line-height:\\s*1\\.18;[^}]*letter-spacing:\\s*0;/s", $css);
         $this->assertMatchesRegularExpression(
             '/\.case-study__brand\s*\{[^}]*width:\s*7rem;[^}]*height:\s*4rem;/s',
@@ -414,7 +414,7 @@ class PublicInteractionAccessibilityTest extends TestCase
         $this->assertStringNotContainsString('precision-stage__control', $css);
         $this->assertStringContainsString('clip-path: inset(-0.3em -0.08em -0.4em -0.08em)', $css);
         $this->assertMatchesRegularExpression(
-            "/html\\[lang='en'\\] \\.decision-room__title\\s*\\{[^}]*max-width:\\s*100%;[^}]*font-size:\\s*clamp\\(2rem, 3vw, 3rem\\);/s",
+            "/html\\[lang='en'\\] \\.decision-room__title\\s*\\{[^}]*max-width:\\s*100%;[^}]*font-size:\\s*calc\\(clamp\\(2rem, 3vw, 3rem\\) \\* var\\(--heading-scale\\)\\);/s",
             $css,
         );
         $this->assertMatchesRegularExpression(
